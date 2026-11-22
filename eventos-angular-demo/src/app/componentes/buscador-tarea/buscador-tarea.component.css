@@ -1,0 +1,37 @@
+.form-card {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.form-card h3 {
+  margin-top: 0;
+}
+
+.input-group,
+.search-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+input,
+select,
+button {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font: inherit;
+}
+
+button {
+  background: #dd0031;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}

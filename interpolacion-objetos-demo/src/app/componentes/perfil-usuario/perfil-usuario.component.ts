@@ -6,8 +6,8 @@ import { PerfilUsuario } from '../../models/perfil.model';
   selector: 'app-perfil-usuario',
   standalone: true,
   imports: [CommonModule, JsonPipe, DatePipe, CurrencyPipe, UpperCasePipe],
-  templateUrl: './perfil-usuario.component.html',
-  styleUrls: ['./perfil-usuario.component.css'],
+  templateUrl: './perfil.usuario.component.html',
+  styleUrls: ['./perfil.usuario.component.css'],
 })
 export class PerfilUsuarioComponent {
   private cambios = inject(ChangeDetectorRef);
@@ -25,7 +25,7 @@ export class PerfilUsuarioComponent {
       pais: 'España',
       direccionAnidada: {
         calle: 'Avenida Gran Vía',
-        numero: 120,
+        numero: 120
       },
     },
     redesSociales: {
