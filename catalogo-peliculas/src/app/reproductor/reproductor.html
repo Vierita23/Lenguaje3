@@ -1,0 +1,14 @@
+<section class="reproductor" aria-label="Reproductor">
+  <button type="button" (click)="alternar()">
+    {{ reproduciendo() ? 'Pausar' : 'Reproducir' }}
+  </button>
+  @if (reproduciendo()) {
+    @if (catalogo.peliculaActiva(); as pelicula) {
+      <p>En reproducción: {{ pelicula.titulo }}</p>
+    } @else {
+      <p>Elige una película de la cartelera.</p>
+    }
+  } @else {
+    <p>Pulsa reproducir cuando hayas elegido una película.</p>
+  }
+</section>

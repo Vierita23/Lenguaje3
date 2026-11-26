@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+  <rect width="300" height="450" fill="#100e0c"/>
+  <circle cx="150" cy="190" r="92" fill="#1c1814" stroke="#d6b15e" stroke-width="8"/>
+  <circle cx="150" cy="190" r="18" fill="#d6b15e"/>
+  <path d="M150 190 L228 132" stroke="#f2f2f2" stroke-width="4"/>
+  <path d="M70 250c40-30 120-30 160 0" fill="none" stroke="#8a6a2f" stroke-width="10"/>
+  <rect x="0" y="330" width="300" height="120" fill="#100e0c"/>
+  <text x="18" y="400" fill="#f6e7c1" font-family="Georgia, serif" font-size="34">WHIPLASH</text>
+</svg>

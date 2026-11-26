@@ -1,0 +1,420 @@
+:root {
+  color-scheme: dark;
+  --fondo: #141414;
+  --rojo: #e50914;
+  --texto: #f5f5f5;
+  --suave: #b3b3b3;
+  --tarjeta: #1c1c1c;
+  --linea: #333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body {
+  padding-bottom: 5.5rem;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 4vw;
+  background: linear-gradient(#000 0%, rgba(0, 0, 0, 0.88) 70%, rgba(0, 0, 0, 0.35));
+}
+
+.marca {
+  color: var(--rojo);
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  font-size: 1.7rem;
+}
+
+.buscador {
+  flex: 1;
+  max-width: 28rem;
+}
+
+.buscador input {
+  width: 100%;
+  color: white;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid #4a4a4a;
+  border-radius: 4px;
+  padding: 0.7rem 0.9rem;
+}
+
+.buscador input:focus {
+  outline: 2px solid var(--rojo);
+  border-color: transparent;
+}
+
+.contador {
+  margin: 0 0 0 auto;
+  font-weight: 600;
+}
+
+.contador strong {
+  color: var(--rojo);
+  font-size: 1.15rem;
+}
+
+.hero {
+  min-height: 72vh;
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr;
+  gap: 2rem;
+  align-items: end;
+  padding: 7rem 6vw 3rem;
+  background:
+    radial-gradient(circle at 70% 40%, rgba(229, 9, 20, 0.28), transparent 28%),
+    linear-gradient(180deg, rgba(20, 20, 20, 0.2), #141414 92%);
+}
+
+.etiqueta {
+  margin: 0;
+  color: var(--rojo);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.hero h1 {
+  margin: 0.35rem 0;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 0.95;
+}
+
+.genero {
+  margin: 0;
+  color: var(--rojo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.resumen,
+.sinopsis,
+.meta {
+  color: var(--suave);
+  line-height: 1.45;
+}
+
+.hero-poster {
+  width: min(280px, 100%);
+  justify-self: end;
+  border-radius: 8px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+.rojo,
+.filtros button,
+.corazon,
+.cerrar,
+.reproductor button,
+.mini {
+  cursor: pointer;
+}
+
+.rojo {
+  border: 0;
+  border-radius: 4px;
+  background: var(--rojo);
+  color: white;
+  padding: 0.75rem 1.2rem;
+  font-weight: 700;
+}
+
+.rojo:hover,
+.filtros button.activo {
+  background: #b20710;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0 4vw 1.2rem;
+}
+
+.filtros button {
+  color: #eee;
+  background: transparent;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+}
+
+.filtros button.activo {
+  border-color: var(--rojo);
+  color: white;
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+  padding: 0 4vw 2.5rem;
+}
+
+.tarjeta {
+  position: relative;
+  background: var(--tarjeta);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+  outline: 2px solid var(--rojo);
+}
+
+.abrir {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.abrir img,
+.mini img,
+.detalle img,
+.fichas img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0d0d0d;
+}
+
+.cuerpo {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.8rem 0.85rem 2.4rem;
+}
+
+.titulo {
+  font-weight: 700;
+}
+
+.sinopsis {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.86rem;
+}
+
+.corazon {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.72);
+  color: white;
+  font-size: 1.1rem;
+}
+
+.corazon.activo {
+  color: var(--rojo);
+}
+
+.vacio,
+.espera {
+  color: var(--suave);
+  padding: 1rem 4vw 2rem;
+}
+
+.bloque {
+  padding: 0.5rem 4vw 2.5rem;
+}
+
+.bloque h2,
+.detalle h2 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 220px));
+  gap: 1rem;
+}
+
+.mini {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.mini img {
+  border-radius: 8px;
+}
+
+.fichas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fichas li {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 0.9rem;
+  align-items: center;
+  background: #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.fichas img {
+  width: 72px;
+  height: 108px;
+  object-fit: cover;
+}
+
+.fichas h3 {
+  margin: 0 0 0.2rem;
+}
+
+.fichas p {
+  margin: 0.15rem 0;
+}
+
+.reproductor {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 4vw;
+  background: #000;
+  border-top: 3px solid var(--rojo);
+}
+
+.reproductor button {
+  border: 0;
+  border-radius: 4px;
+  background: var(--rojo);
+  color: white;
+  font-weight: 700;
+  padding: 0.7rem 1.1rem;
+}
+
+.reproductor p {
+  margin: 0;
+  color: var(--suave);
+}
+
+.cortina {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.detalle {
+  width: min(880px, 100%);
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  background: #181818;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+
+.detalle-texto {
+  padding: 1.2rem 1.3rem 1.5rem;
+}
+
+.detalle h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.cerrar {
+  float: right;
+  border: 0;
+  background: transparent;
+  color: var(--suave);
+}
+
+.meta {
+  margin-top: 0;
+}
+
+@media (max-width: 800px) {
+  .barra {
+    flex-wrap: wrap;
+  }
+
+  .buscador {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .hero,
+  .detalle,
+  .fila {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 6rem;
+  }
+
+  .hero-poster {
+    justify-self: start;
+  }
+}

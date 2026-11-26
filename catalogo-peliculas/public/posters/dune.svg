@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+  <rect width="300" height="450" fill="#2a160c"/>
+  <circle cx="220" cy="78" r="28" fill="#f0c48a"/>
+  <path d="M0 250 C70 190 120 280 180 220 C230 176 260 210 300 180 L300 450 L0 450 Z" fill="#c47a45"/>
+  <path d="M0 300 C80 250 130 340 200 290 C250 258 270 280 300 250 L300 450 L0 450 Z" fill="#8d4b24"/>
+  <path d="M40 340 C90 310 120 360 170 330" fill="none" stroke="#1b100c" stroke-width="8" stroke-linecap="round"/>
+  <rect x="0" y="360" width="300" height="90" fill="#1b100c"/>
+  <text x="18" y="414" fill="#f6e2c8" font-family="Georgia, serif" font-size="42">DUNE</text>
+</svg>

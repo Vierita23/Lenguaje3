@@ -1,0 +1,74 @@
+.pagina {
+  width: min(720px, calc(100% - 32px));
+  margin: 48px auto 64px;
+}
+
+.etiqueta {
+  margin: 0;
+  color: var(--rojo);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 8px 0 12px;
+  color: var(--violeta-oscuro);
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.resumen,
+section p {
+  color: var(--suave);
+  line-height: 1.5;
+}
+
+.tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tecnologias li {
+  padding: 6px 12px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: var(--tarjeta);
+  color: var(--violeta);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+section {
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid var(--linea);
+  border-radius: 18px;
+  background: var(--tarjeta);
+  box-shadow: 0 10px 30px rgb(109 40 217 / 6%);
+}
+
+h2 {
+  margin: 0 0 8px;
+  color: var(--violeta-oscuro);
+  font-size: 1.25rem;
+}
+
+code {
+  color: var(--rojo);
+  font-weight: 700;
+}
+
+.espera {
+  margin: 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: #fff5f7;
+  color: var(--rojo);
+}

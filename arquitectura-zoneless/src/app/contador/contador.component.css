@@ -1,0 +1,22 @@
+.contador {
+  margin-top: 16px;
+}
+
+.valor {
+  margin: 0;
+  color: var(--rojo);
+  font-size: 3rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.doble {
+  margin: 8px 0 16px;
+  color: var(--suave);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

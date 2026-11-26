@@ -1,0 +1,10 @@
+<div class="contador">
+  <p class="valor">{{ contador() }}</p>
+  <p class="doble">Doble del contador: {{ doble() }}</p>
+
+  <div class="acciones">
+    <button type="button" (click)="aumentar()">Aumentar</button>
+    <button type="button" class="secundario" (click)="disminuir()">Disminuir</button>
+    <button type="button" class="reiniciar" (click)="reiniciar()">Reiniciar</button>
+  </div>
+</div>

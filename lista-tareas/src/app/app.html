@@ -1,0 +1,44 @@
+<main class="pagina">
+  <header class="cabecera">
+    <h1>Mis tareas</h1>
+    <p class="contador">
+      Pendientes: <strong>{{ tareas.cantidadPendientes() }}</strong>
+    </p>
+  </header>
+
+  <form class="alta" (submit)="agregar($event)">
+    <label class="sr" for="titulo">Nueva tarea</label>
+    <input id="titulo" name="titulo" type="text" placeholder="Escribe una tarea" autocomplete="off" />
+    <button type="submit">Agregar</button>
+  </form>
+
+  <section aria-label="Tareas pendientes">
+    <ul class="lista">
+      @for (tarea of tareas.pendientes(); track tarea.id) {
+        <li>
+          <label>
+            <input
+              type="checkbox"
+              [checked]="tarea.completada"
+              (change)="tareas.alternar(tarea.id)"
+            />
+            <span>{{ tarea.titulo }}</span>
+          </label>
+          <button type="button" (click)="tareas.eliminar(tarea.id)">Eliminar</button>
+        </li>
+      } @empty {
+        <li class="vacio">No hay tareas pendientes.</li>
+      }
+    </ul>
+  </section>
+
+  <!--
+    Hidratación incremental.
+    El servidor ya pinta este bloque. El navegador lo activa al hacer clic dentro.
+    En Angular 22 provideClientHydration() incluye la hidratación incremental.
+    withEventReplay(), en app.config.ts, recupera ese clic si ocurre antes de hidratar.
+  -->
+  @defer (hydrate on interaction) {
+    <app-tareas-completadas />
+  }
+</main>

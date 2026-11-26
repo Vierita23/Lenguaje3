@@ -1,0 +1,20 @@
+<article class="info">
+  <h3>Angular</h3>
+  <p>
+    Angular es el framework, escrito con TypeScript, que construye esta página.
+    Este recuadro salió del servidor como HTML. Su código en el navegador espera
+    a que interactúes con él.
+  </p>
+
+  <p class="estado" [class.listo]="hidratado()">
+    {{
+      hidratado()
+        ? 'Hidratado en el navegador'
+        : 'HTML del servidor, aún sin hidratar'
+    }}
+  </p>
+
+  <button type="button" (click)="registrarClic()">
+    Pulsar · clics de Angular: {{ clics() }}
+  </button>
+</article>

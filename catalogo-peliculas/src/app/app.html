@@ -1,0 +1,143 @@
+<div class="pagina">
+  <header class="barra">
+    <a class="marca" href="#cartelera">NOX</a>
+
+    <form class="buscador" role="search" (submit)="$event.preventDefault()">
+      <label class="sr" for="buscar">Buscar por nombre</label>
+      <input
+        id="buscar"
+        type="search"
+        placeholder="Buscar película"
+        [value]="catalogo.textoBusqueda()"
+        (input)="buscar($event)"
+      />
+    </form>
+
+    <p class="contador">
+      <span aria-hidden="true">♥</span>
+      <strong>{{ catalogo.cantidadFavoritos() }}</strong>
+      favoritas
+    </p>
+  </header>
+
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="etiqueta">En cartelera</p>
+      <h1>{{ destacada.titulo }}</h1>
+      <p class="genero">{{ destacada.genero }}</p>
+      <p class="resumen">{{ destacada.descripcion }}</p>
+      <button type="button" class="rojo" (click)="catalogo.abrirDetalle(destacada)">
+        Ver detalle
+      </button>
+    </div>
+    <img
+      class="hero-poster"
+      [src]="destacada.poster"
+      [alt]="'Póster de ' + destacada.titulo"
+      width="300"
+      height="450"
+    />
+  </section>
+
+  <div class="filtros" role="group" aria-label="Filtrar por género">
+    @for (genero of catalogo.generos; track genero) {
+      <button
+        type="button"
+        [class.activo]="catalogo.generoActivo() === genero"
+        (click)="catalogo.generoActivo.set(genero)"
+      >
+        {{ genero }}
+      </button>
+    }
+  </div>
+
+  <section id="cartelera" class="grilla" aria-label="Catálogo">
+    @for (pelicula of catalogo.peliculasFiltradas(); track pelicula.id) {
+      <article class="tarjeta">
+        <button type="button" class="abrir" (click)="catalogo.abrirDetalle(pelicula)">
+          <img [src]="pelicula.poster" [alt]="'Póster de ' + pelicula.titulo" width="300" height="450" />
+          <span class="cuerpo">
+            <span class="titulo">{{ pelicula.titulo }}</span>
+            <span class="genero">{{ pelicula.genero }}</span>
+            <span class="sinopsis">{{ pelicula.descripcion }}</span>
+          </span>
+        </button>
+        <button
+          type="button"
+          class="corazon"
+          [class.activo]="catalogo.idsFavoritos().includes(pelicula.id)"
+          [attr.aria-pressed]="catalogo.idsFavoritos().includes(pelicula.id)"
+          [attr.aria-label]="
+            catalogo.idsFavoritos().includes(pelicula.id)
+              ? 'Quitar ' + pelicula.titulo + ' de favoritas'
+              : 'Marcar ' + pelicula.titulo + ' como favorita'
+          "
+          (click)="marcarFavorita(pelicula.id, $event)"
+        >
+          {{ catalogo.idsFavoritos().includes(pelicula.id) ? '♥' : '♡' }}
+        </button>
+      </article>
+    } @empty {
+      <p class="vacio">No hay películas con ese nombre.</p>
+    }
+  </section>
+
+  <!--
+    Hidratación incremental, Angular 22.
+    El servidor ya pinta este bloque. El navegador lo activa cuando queda libre.
+    provideClientHydration() trae la hidratación incremental por defecto desde la v22.
+  -->
+  @defer (hydrate on idle) {
+    <app-destacados />
+  } @placeholder {
+    <p class="espera">Selección de hoy</p>
+  }
+
+  <!-- El servidor pinta las fichas. El navegador las activa al entrar en pantalla. -->
+  @defer (hydrate on viewport) {
+    <app-sala />
+  } @placeholder {
+    <p class="espera">Fichas</p>
+  }
+
+  @if (catalogo.peliculaActiva(); as pelicula) {
+    <div class="cortina" (click)="catalogo.cerrarDetalle()">
+      <article
+        class="detalle"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="pelicula.titulo"
+        (click)="$event.stopPropagation()"
+      >
+        <img [src]="pelicula.poster" [alt]="'Póster de ' + pelicula.titulo" width="300" height="450" />
+        <div class="detalle-texto">
+          <button type="button" class="cerrar" (click)="catalogo.cerrarDetalle()">Cerrar</button>
+          <p class="genero">{{ pelicula.genero }}</p>
+          <h2>{{ pelicula.titulo }}</h2>
+          <p class="meta">{{ pelicula.director }} · {{ pelicula.anio }} · {{ pelicula.duracion }}</p>
+          <p>{{ pelicula.descripcion }}</p>
+          <button
+            type="button"
+            class="rojo"
+            (click)="catalogo.alternarFavorita(pelicula.id)"
+          >
+            {{ catalogo.idsFavoritos().includes(pelicula.id) ? 'Quitar de favoritas' : 'Marcar favorita' }}
+          </button>
+        </div>
+      </article>
+    </div>
+  }
+</div>
+
+<!--
+  El servidor pinta el botón. El navegador activa el reproductor al pulsarlo.
+  withEventReplay(), en app.config.ts, recupera ese clic si ocurre antes de hidratar.
+-->
+@defer (hydrate on interaction) {
+  <app-reproductor />
+} @placeholder {
+  <section class="reproductor">
+    <button type="button">Reproducir</button>
+    <p>Pulsa reproducir cuando hayas elegido una película.</p>
+  </section>
+}

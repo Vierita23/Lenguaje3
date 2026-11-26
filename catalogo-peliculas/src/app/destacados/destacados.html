@@ -1,0 +1,16 @@
+<section class="bloque" aria-label="Selección de hoy">
+  <h2>Selección de hoy</h2>
+  <div class="fila">
+    @for (pelicula of peliculas; track pelicula.id) {
+      <button type="button" class="mini" (click)="catalogo.abrirDetalle(pelicula)">
+        <img
+          [src]="pelicula.poster"
+          [alt]="'Póster de ' + pelicula.titulo"
+          width="200"
+          height="300"
+        />
+        <span>{{ pelicula.titulo }}</span>
+      </button>
+    }
+  </div>
+</section>

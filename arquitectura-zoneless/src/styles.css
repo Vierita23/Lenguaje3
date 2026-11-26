@@ -1,0 +1,49 @@
+:root {
+  --rojo: #dd0031;
+  --violeta: #6d28d9;
+  --violeta-oscuro: #3b0764;
+  --fondo: #faf7fc;
+  --tarjeta: #ffffff;
+  --linea: #eadff5;
+  --texto: #241433;
+  --suave: #5c4d6e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--texto);
+  background:
+    radial-gradient(circle at top, #f3e8ff 0, transparent 46%),
+    var(--fondo);
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  color: #fff;
+  background: var(--violeta);
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button.secundario {
+  color: var(--violeta-oscuro);
+  background: #fff;
+  border: 1px solid var(--violeta);
+}
+
+button.reiniciar {
+  background: var(--rojo);
+}

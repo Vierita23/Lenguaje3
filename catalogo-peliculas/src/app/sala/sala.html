@@ -1,0 +1,15 @@
+<section class="bloque sala" aria-label="Fichas de las películas">
+  <h2>Fichas</h2>
+  <ul class="fichas">
+    @for (pelicula of catalogo.peliculas; track pelicula.id) {
+      <li>
+        <img [src]="pelicula.poster" [alt]="" width="72" height="108" />
+        <div>
+          <h3>{{ pelicula.titulo }}</h3>
+          <p>{{ pelicula.director }} · {{ pelicula.anio }} · {{ pelicula.duracion }}</p>
+          <p class="genero">{{ pelicula.genero }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

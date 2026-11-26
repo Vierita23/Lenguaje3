@@ -1,0 +1,48 @@
+<main class="pagina">
+  <header>
+    <p class="etiqueta">Exposición universitaria</p>
+    <h1>Arquitectura Zoneless e Hidratación Incremental</h1>
+    <p class="resumen">
+      Una sola página. El contador demuestra signals sin Zone.js. El recuadro de
+      Angular demuestra el HTML del servidor que se hidrata al interactuar.
+    </p>
+    <ul class="tecnologias">
+      <li>Angular 22</li>
+      <li>TypeScript</li>
+      <li>Signals</li>
+      <li>Zoneless</li>
+      <li>SSR</li>
+      <li>Hidratación incremental</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Arquitectura zoneless</h2>
+    <p>
+      <code>signal()</code> guarda el número, <code>computed()</code> calcula el
+      doble y <code>effect()</code> escribe cada cambio en la consola.
+    </p>
+    <app-contador />
+  </section>
+
+  <section>
+    <h2>2. Hidratación incremental</h2>
+    <p>
+      Antes de pulsar, el texto rojo debe decir que el bloque sigue sin hidratar.
+      El primer clic descarga su JavaScript, lo hidrata y también cuenta.
+    </p>
+
+    <!--
+      hydrate on interaction: el servidor renderiza <app-info-angular>.
+      El navegador no ejecuta ese componente hasta un click o una tecla dentro del bloque.
+      @placeholder solo se usa si esta vista se crea después en el cliente, sin HTML previo.
+    -->
+    @defer (hydrate on interaction) {
+      <app-info-angular />
+    } @placeholder {
+      <p class="espera">
+        Este aviso solo aparece si el bloque se crea en el cliente, sin HTML del servidor.
+      </p>
+    }
+  </section>
+</main>
